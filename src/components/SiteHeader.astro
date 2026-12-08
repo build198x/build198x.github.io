@@ -3,8 +3,7 @@
  * This site's nav. The furniture is shared (198x-ui); the routes are not — a
  * shared nav that knew them would have to be edited to add a page here.
  *
- * The wrapper only makes the shared nav sticky, which this site's header has
- * always been. Everything else about it comes from the kit.
+ * The masthead scrolls away with the page, as on the other family sites.
  */
 import SiteNav from '@198x-ui/components/SiteNav.astro';
 
@@ -17,13 +16,5 @@ const items = [
 ---
 
 <div class="site-header">
-  <SiteNav prefix="build" project="build" items={items} />
+  <SiteNav look="masthead" prefix="build" project="build" items={items} />
 </div>
-
-<style>
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-</style>
