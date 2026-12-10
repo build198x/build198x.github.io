@@ -2,7 +2,8 @@
  * file keeps its existing rules and the whole site moves to the family palette
  * in one place. New work should use the --h-* tokens directly.
  *
- * Governed by 198x/decisions/family-visual-identity.md. The teal this replaced
+ * Governed by the umbrella decision *The family visual identity: a manual, a
+ * magazine voice, and one spot ink per page* (private). The teal this replaced
  * is retired family-wide; see §4. */
 :root {
   --ink: var(--h-ink);
