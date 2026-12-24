@@ -1,0 +1,391 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { machines, release } from '../data/hardware-tests';
+import pass from '../assets/pass.png';
+import fail from '../assets/fail.png';
+
+const pack = `${release}/build198x-hardware-test-pack.zip`;
+const report =
+  'https://github.com/build198x/build198x/issues/new?template=hardware-test.yml';
+const discord = 'https://discord.gg/AdmEYQKWZb';
+
+const tests = machines.flatMap((machine) => machine.tests);
+const tried = tests.filter((test) => test.results.length > 0).length;
+---
+
+<BaseLayout
+  title="Test on real machines"
+  description="Have you got a working Spectrum, Amstrad CPC, Commodore 64 or BBC Micro? Run a self-checking tape, disk or cartridge and tell us whether it passes."
+>
+  <main>
+    <section class="opening">
+      <div class="container opening-grid">
+        <div>
+          <p class="eyebrow">Can you help?</p>
+          <h1>Test on real machines</h1>
+          <p class="lede">
+            Have you got a working Spectrum, Amstrad CPC, Commodore 64 or BBC
+            Micro? Load one of our tests and tell us what it says.
+          </p>
+          <p class="lead-body">
+            Build198x makes tapes, disks and cartridges for these machines. We
+            check them in emulators, but an emulator can be wrong in ways that a
+            real drive or cassette deck isn’t. {
+              tried === 0
+                ? 'None of these tests has been tried on a real machine yet.'
+                : `${tried} of the ${tests.length} tests have been tried on a real machine so far.`
+            }
+          </p>
+          <div class="actions">
+            <a class="button primary" href={pack}>Download all {tests.length} tests</a>{' '}
+            <a class="button secondary" href={report}>Report a result</a>
+          </div>
+        </div>
+
+        <figure>
+          <Image src={pass} format="png" alt="A green border. Seven memory banks are each marked OK, followed by the word PASS." />
+          <figcaption>
+            What we hope you’ll see. This is the every-bank +3 disk, running in Emu198x.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container wanted" aria-labelledby="wanted">
+      <h2 id="wanted">Most wanted: a +3 with its own 3-inch drive</h2>
+      <p>
+        The <a href={`${release}/spectrum-plus3-all-banks.dsk`}>every-bank disk</a>{' '}
+        fills all of the +3’s memory. To do that, it has to work the disk drive
+        itself instead of asking the +3 to. That depends on the timing of a real
+        drive, so it’s the test we can learn most from.
+      </p>
+    </section>
+
+    <section class="container steps" aria-label="How to run a test">
+      <ol>
+        <li>
+          <h3>Get it onto your machine</h3>
+          <p>
+            Write a disk image to a real disk, or record a tape file onto a
+            cassette. A Gotek, a tape player for retro machines or a flash
+            cartridge is useful too. Just tell us which you used.
+          </p>
+        </li>
+        <li>
+          <h3>Load it</h3>
+          <p>
+            Switch the machine off and on, then start the test as shown below.
+            Most show coloured bars or rows while they load. Then the test checks
+            every byte of its data and says <strong>PASS</strong> or <strong>FAIL</strong>.
+          </p>
+        </li>
+        <li>
+          <h3>Tell us what happened</h3>
+          <p>
+            <a href={report}>Fill in the short form</a>, which needs a free GitHub
+            account, or <a href={discord}>tell us on Discord</a>. We want to hear
+            about passes as well. An error message, a crash or a wrong picture
+            counts as a failure.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="tests" class="container tests" aria-labelledby="tests-heading">
+      <h2 id="tests-heading">The tests</h2>
+      <p class="tests-note">
+        Each download is one small file, made with Build198x 0.12.2. Bars are
+        listed from left to right.
+      </p>
+      {machines.map((machine) => (
+        <section class="machine" aria-label={machine.name}>
+          <h3>{machine.name}</h3>
+          <ul>
+            {machine.tests.map((test) => (
+              <li class="test">
+                <div class="test-name">
+                  <h4>{test.name}</h4>
+                  <a href={`${release}/${test.file}`}><code>{test.file}</code></a>
+                </div>
+                <dl>
+                  <div><dt>You need</dt><dd>{test.needs}</dd></div>
+                  <div><dt>To start it</dt><dd>{test.start}</dd></div>
+                  <div><dt>While it loads</dt><dd>{test.picture}</dd></div>
+                  <div><dt>Takes about</dt><dd>{test.takes}</dd></div>
+                </dl>
+                <div class="test-result">
+                  <p class="label">Real machines</p>
+                  {test.results.length === 0 && <p>Not tried yet</p>}
+                  {test.results.map((result) => (
+                    <p>
+                      <a href={result.issue}><strong>{result.passed ? 'Pass' : 'Fail'}</strong></a>:
+                      {' '}{result.model}, {result.loadedFrom}
+                    </p>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </section>
+
+    <section class="container more">
+      <div>
+        <h2>If something goes wrong</h2>
+        <p>
+          On a FAIL, the screen gives how many bytes were wrong and the address of
+          the first one, both in hexadecimal. Please send us those numbers, or a
+          photo of the screen.
+        </p>
+        <p>
+          If the border turns red while the every-bank +3 disk is still loading,
+          it can’t read part of the disk and is trying again. Try another disk
+          before you report it.
+        </p>
+        <p>
+          The programs are <a href="https://github.com/build198x/build198x/tree/main/hardware-tests">in
+          the Build198x repository</a>, with a script that builds them.
+        </p>
+      </div>
+      <figure>
+        <Image src={fail} format="png" alt="A red border. Bank 2 is marked BAD 0001 FROM A100, the other six are OK, followed by the word FAIL." />
+        <figcaption>
+          The same disk after we damaged one byte on purpose. One byte (0001) is
+          wrong, at address A100.
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .opening {
+    border-bottom: 1px solid var(--line);
+    background:
+      linear-gradient(135deg, color-mix(in oklab, var(--h-accent) 12%, transparent), transparent 42%),
+      var(--paper);
+  }
+
+  .opening-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4rem;
+    align-items: center;
+    padding-block: 4rem;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    line-height: 1;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--ink);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.15;
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.2rem;
+  }
+
+  h4 {
+    margin: 0 0 0.25rem;
+    color: var(--ink);
+    font-size: 1.05rem;
+  }
+
+  p {
+    line-height: 1.6;
+  }
+
+  .lede {
+    max-width: 36rem;
+    margin: 1.4rem 0 0;
+    color: var(--ink);
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    line-height: 1.45;
+  }
+
+  .lead-body {
+    max-width: 38rem;
+    margin: 1rem 0 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    padding: 0 1rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .button.primary {
+    background: var(--accent);
+    color: var(--ink-on-accent);
+  }
+
+  .button.secondary {
+    background: var(--panel);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+  }
+
+  /* Screen captures stay at their own size, so every pixel is a whole one. */
+  figure {
+    max-width: 352px;
+    margin: 0;
+  }
+
+  figure :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    image-rendering: pixelated;
+  }
+
+  figcaption {
+    margin-top: 0.6rem;
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+
+  .wanted,
+  .steps,
+  .tests,
+  .more {
+    margin-top: 3.5rem;
+  }
+
+  .wanted p,
+  .more p {
+    max-width: 42rem;
+    margin: 0.9rem 0 0;
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .steps ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+  }
+
+  .steps li {
+    border-top: 3px solid var(--accent);
+    padding-top: 1rem;
+    counter-increment: step;
+  }
+
+  .steps h3::before {
+    content: counter(step) '. ';
+  }
+
+  .steps p {
+    margin: 0.5rem 0 0;
+  }
+
+  .tests-note {
+    margin: 0.75rem 0 0;
+  }
+
+  .machine {
+    margin-top: 2.25rem;
+  }
+
+  .machine ul {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .test {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 2.4fr) minmax(0, 0.9fr);
+    gap: 1.5rem;
+    border-top: 1px solid var(--line);
+    padding-block: 1.1rem;
+  }
+
+  .test-name a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.85rem 1.5rem;
+    margin: 0;
+  }
+
+  dt,
+  .label {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: 0.82rem;
+  }
+
+  dd {
+    margin: 0.1rem 0 0;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  .test-result p:not(.label) {
+    margin: 0.1rem 0 0;
+    color: var(--ink);
+    line-height: 1.45;
+  }
+
+  @media (max-width: 860px) {
+    .opening-grid,
+    .more {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+
+    .opening-grid {
+      padding-block: 2.5rem;
+    }
+
+    .steps ol {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+    .test {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+  }
+</style>
