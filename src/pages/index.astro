@@ -31,7 +31,7 @@ const tools = [
 
 <BaseLayout
   title="Build198x"
-  description="Build198x is the 198x family's build-tools pipeline: convert art and audio, pack data, and master native disk and cartridge images that real hardware boots."
+  description="Build198x is the 198x family's build-tools pipeline: convert art and audio, pack data, and master native tape, disk and cartridge images made for real hardware."
 >
   <main>
     <section class="hero">
@@ -41,8 +41,12 @@ const tools = [
           <h1>Build198x</h1>
           <p class="lede">
             The 198x family's build tools. Convert art and audio, pack data, and
-            master native disk and cartridge images that real hardware boots
+            master native tape, disk and cartridge images made for real hardware
             &mdash; deterministic, dependency-light, native output only.
+          </p>
+          <p class="hardware">
+            Got a working Spectrum, CPC, C64 or BBC Micro?{' '}
+            <a href="/hardware/">Help us test on real machines</a>.
           </p>
           <div class="actions">
             <a class="button primary" href="#install">Install the tools</a>{' '}
@@ -75,7 +79,7 @@ const tools = [
           Not assembly (that's <a href="https://github.com/asm198x">Asm198x</a>),
           not emulation (that's <a href="https://emu198x.github.io">Emu198x</a>)
           &mdash; the conversion, packing, and mastering in between. Every tool
-          emits a <em>native</em> container real hardware and emulators load.
+          emits a <em>native</em> format, made for real hardware and emulators alike.
         </p>
       </header>
 
@@ -190,6 +194,10 @@ build198x-adf --help</code></pre>
     margin: 1.4rem 0 0;
     font-size: clamp(1.15rem, 2vw, 1.5rem);
     line-height: 1.48;
+  }
+
+  .hardware {
+    margin: 1rem 0 0;
   }
 
   .actions {
