@@ -23,15 +23,24 @@ export interface Test {
 
 export interface Machine {
   name: string;
+  /** The Build198x release its files are attached to. */
+  madeWith: string;
   tests: Test[];
 }
 
-export const release =
-  'https://github.com/build198x/build198x/releases/download/build198x-v0.12.2';
+const downloads = 'https://github.com/build198x/build198x/releases/download';
+
+/** Every test in one file. */
+export const pack = `${downloads}/build198x-v0.13.0/build198x-hardware-test-pack.zip`;
+
+/** Where one test is, by the Build198x version that made it. */
+export const link = (machine: Machine, file: string) =>
+  `${downloads}/build198x-v${machine.madeWith}/${file}`;
 
 export const machines: Machine[] = [
   {
     name: 'ZX Spectrum',
+    madeWith: '0.12.2',
     tests: [
       {
         file: 'spectrum-plus3-all-banks.dsk',
@@ -73,6 +82,7 @@ export const machines: Machine[] = [
   },
   {
     name: 'Amstrad CPC',
+    madeWith: '0.12.2',
     tests: [
       {
         file: 'cpc.dsk',
@@ -96,6 +106,7 @@ export const machines: Machine[] = [
   },
   {
     name: 'Commodore 64',
+    madeWith: '0.12.2',
     tests: [
       {
         file: 'c64.d64',
@@ -136,7 +147,41 @@ export const machines: Machine[] = [
     ],
   },
   {
+    name: 'VIC-20',
+    madeWith: '0.13.0',
+    tests: [
+      {
+        file: 'vic20.d64',
+        name: 'Disk',
+        needs: 'A VIC-20 with no added memory, and a 1540 or 1541 drive',
+        start: 'LOAD"*",8 and then RUN',
+        takes: '20 seconds',
+        picture: 'The usual loading messages',
+        results: [],
+      },
+      {
+        file: 'vic20.tap',
+        name: 'Tape',
+        needs: 'A VIC-20 with no added memory, and a cassette deck or a tape player that takes .tap files',
+        start: 'SHIFT and RUN/STOP, then PLAY',
+        takes: '90 seconds',
+        picture: 'The usual loading messages',
+        results: [],
+      },
+      {
+        file: 'vic20-8k.a0',
+        name: '8K cartridge',
+        needs: 'A cartridge that takes an 8K ROM image for address $A000',
+        start: 'Switch on',
+        takes: 'A few seconds',
+        picture: 'Nothing. It starts straight away',
+        results: [],
+      },
+    ],
+  },
+  {
     name: 'BBC Micro',
+    madeWith: '0.12.2',
     tests: [
       {
         file: 'bbc.ssd',
