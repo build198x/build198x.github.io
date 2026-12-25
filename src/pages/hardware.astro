@@ -1,11 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { machines, release } from '../data/hardware-tests';
+import { link, machines, pack } from '../data/hardware-tests';
 import pass from '../assets/pass.png';
 import fail from '../assets/fail.png';
 
-const pack = `${release}/build198x-hardware-test-pack.zip`;
 const report =
   'https://github.com/build198x/build198x/issues/new?template=hardware-test.yml';
 const discord = 'https://discord.gg/AdmEYQKWZb';
@@ -16,7 +15,7 @@ const tried = tests.filter((test) => test.results.length > 0).length;
 
 <BaseLayout
   title="Test on real machines"
-  description="Have you got a working Spectrum, Amstrad CPC, Commodore 64 or BBC Micro? Run a self-checking tape, disk or cartridge and tell us whether it passes."
+  description="Have you got a working Spectrum, Amstrad CPC, Commodore 64, VIC-20 or BBC Micro? Run a self-checking tape, disk or cartridge and tell us whether it passes."
 >
   <main>
     <section class="opening">
@@ -25,8 +24,8 @@ const tried = tests.filter((test) => test.results.length > 0).length;
           <p class="eyebrow">Can you help?</p>
           <h1>Test on real machines</h1>
           <p class="lede">
-            Have you got a working Spectrum, Amstrad CPC, Commodore 64 or BBC
-            Micro? Load one of our tests and tell us what it says.
+            Have you got a working Spectrum, Amstrad CPC, Commodore 64, VIC-20
+            or BBC Micro? Load one of our tests and tell us what it says.
           </p>
           <p class="lead-body">
             Build198x makes tapes, disks and cartridges for these machines. We
@@ -55,7 +54,7 @@ const tried = tests.filter((test) => test.results.length > 0).length;
     <section class="container wanted" aria-labelledby="wanted">
       <h2 id="wanted">Most wanted: a +3 with its own 3-inch drive</h2>
       <p>
-        The <a href={`${release}/spectrum-plus3-all-banks.dsk`}>every-bank disk</a>{' '}
+        The <a href={link(machines[0], 'spectrum-plus3-all-banks.dsk')}>every-bank disk</a>{' '}
         fills all of the +3’s memory. To do that, it has to work the disk drive
         itself instead of asking the +3 to. That depends on the timing of a real
         drive, so it’s the test we can learn most from.
@@ -95,8 +94,8 @@ const tried = tests.filter((test) => test.results.length > 0).length;
     <section id="tests" class="container tests" aria-labelledby="tests-heading">
       <h2 id="tests-heading">The tests</h2>
       <p class="tests-note">
-        Each download is one small file, made with Build198x 0.12.2. Bars are
-        listed from left to right.
+        Each download is one small file. The VIC-20’s were made with Build198x
+        0.13.0, and the rest with 0.12.2. Bars are listed from left to right.
       </p>
       {machines.map((machine) => (
         <section class="machine" aria-label={machine.name}>
@@ -106,7 +105,7 @@ const tried = tests.filter((test) => test.results.length > 0).length;
               <li class="test">
                 <div class="test-name">
                   <h4>{test.name}</h4>
-                  <a href={`${release}/${test.file}`}><code>{test.file}</code></a>
+                  <a href={link(machine, test.file)}><code>{test.file}</code></a>
                 </div>
                 <dl>
                   <div><dt>You need</dt><dd>{test.needs}</dd></div>
