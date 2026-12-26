@@ -31,7 +31,7 @@ export interface Machine {
 const downloads = 'https://github.com/build198x/build198x/releases/download';
 
 /** Every test in one file. */
-export const pack = `${downloads}/build198x-v0.13.0/build198x-hardware-test-pack.zip`;
+export const pack = `${downloads}/build198x-v0.14.0/build198x-hardware-test-pack.zip`;
 
 /** Where one test is, by the Build198x version that made it. */
 export const link = (machine: Machine, file: string) =>
@@ -100,6 +100,57 @@ export const machines: Machine[] = [
         start: 'RUN", then PLAY and any key. On a 664 or 6128, type |TAPE first',
         takes: '5 minutes',
         picture: 'Black, red, green and white bars',
+        results: [],
+      },
+    ],
+  },
+  {
+    name: 'MSX',
+    madeWith: '0.14.0',
+    tests: [
+      {
+        file: 'msx.dsk',
+        name: 'Disk',
+        needs: 'An MSX or MSX2 with 32K or more and a 3.5-inch drive',
+        start: 'Put the disk in and switch on',
+        takes: '20 seconds',
+        picture: 'Black, then 14 colour bars',
+        results: [],
+      },
+      {
+        file: 'msx.wav',
+        name: 'Tape, as sound',
+        needs: 'An MSX or MSX2, and a cassette or anything that can play sound into it',
+        start: 'In BASIC, type RUN"CAS:" and then play the sound',
+        takes: '3 minutes',
+        picture: 'Black, then 14 colour bars',
+        results: [],
+      },
+      {
+        file: 'msx.cas',
+        name: 'Tape image',
+        needs: 'An MSX or MSX2, and a tape player that takes .cas files',
+        start: 'In BASIC, type RUN"CAS:" and then press PLAY',
+        takes: '3 minutes',
+        picture: 'Black, then 14 colour bars',
+        results: [],
+      },
+      {
+        file: 'msx-16k.rom',
+        name: '16K cartridge',
+        needs: 'A cartridge that takes .rom files',
+        start: 'Switch on',
+        takes: 'A few seconds',
+        picture: 'Nothing. It starts straight away',
+        results: [],
+      },
+      {
+        file: 'msx-32k.rom',
+        name: '32K cartridge',
+        needs: 'A cartridge that takes .rom files',
+        start: 'Switch on',
+        takes: 'A few seconds',
+        picture: 'Nothing. It starts straight away',
         results: [],
       },
     ],
