@@ -15,7 +15,7 @@ const tried = tests.filter((test) => test.results.length > 0).length;
 
 <BaseLayout
   title="Test on real machines"
-  description="Have you got a working Spectrum, Amstrad CPC, MSX, Master System, Commodore 64, VIC-20 or BBC Micro? Run a self-checking tape, disk or cartridge and tell us whether it passes."
+  description="Have you got a working Spectrum, Amstrad CPC, MSX, Master System, Atari ST, Commodore 64, VIC-20 or BBC Micro? Run a self-checking tape, disk or cartridge and tell us whether it passes."
 >
   <main>
     <section class="opening">
@@ -25,7 +25,7 @@ const tried = tests.filter((test) => test.results.length > 0).length;
           <h1>Test on real machines</h1>
           <p class="lede">
             Have you got a working Spectrum, Amstrad CPC, MSX, Master System,
-            Commodore 64, VIC-20 or BBC Micro? Load one of our tests and tell us what it says.
+            Atari ST, Commodore 64, VIC-20 or BBC Micro? Load one of our tests and tell us what it says.
           </p>
           <p class="lead-body">
             Build198x makes tapes, disks and cartridges for these machines. We
@@ -94,8 +94,8 @@ const tried = tests.filter((test) => test.results.length > 0).length;
     <section id="tests" class="container tests" aria-labelledby="tests-heading">
       <h2 id="tests-heading">The tests</h2>
       <p class="tests-note">
-        Each download is one small file. The Master System ones were made
-        with Build198x 0.14.1, the MSX ones with 0.14.0, the VIC-20’s with 0.13.0, and the rest with 0.12.2. Bars are listed from left to right.
+        Each download is one small file. The Atari ST ones were made
+        with Build198x 0.15.0, the Master System ones with 0.14.1, the MSX ones with 0.14.0, the VIC-20’s with 0.13.0, and the rest with 0.12.2. Bars are listed from left to right.
       </p>
       {machines.map((machine) => (
         <section class="machine" aria-label={machine.name}>
