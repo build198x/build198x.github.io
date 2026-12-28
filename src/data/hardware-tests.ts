@@ -18,6 +18,8 @@ export interface Test {
   start: string;
   takes: string;
   picture: string;
+  /** Something only a person can check, once it has finished. */
+  check?: string;
   results: Result[];
 }
 
@@ -31,7 +33,7 @@ export interface Machine {
 const downloads = 'https://github.com/build198x/build198x/releases/download';
 
 /** Every test in one file. */
-export const pack = `${downloads}/build198x-v0.14.0/build198x-hardware-test-pack.zip`;
+export const pack = `${downloads}/build198x-v0.14.1/build198x-hardware-test-pack.zip`;
 
 /** Where one test is, by the Build198x version that made it. */
 export const link = (machine: Machine, file: string) =>
@@ -151,6 +153,32 @@ export const machines: Machine[] = [
         start: 'Switch on',
         takes: 'A few seconds',
         picture: 'Nothing. It starts straight away',
+        results: [],
+      },
+    ],
+  },
+  {
+    name: 'Master System',
+    madeWith: '0.14.1',
+    tests: [
+      {
+        file: 'sms-32k.sms',
+        name: '32K cartridge',
+        needs: 'A cartridge that takes .sms files',
+        start: 'Switch on',
+        takes: '10 seconds',
+        picture: 'The console’s own SEGA screen, if it has one',
+        check: 'Two rows of colours, and a yellow ball half behind a white block',
+        results: [],
+      },
+      {
+        file: 'sms-128k.sms',
+        name: '128K cartridge',
+        needs: 'A cartridge that takes .sms files and switches banks',
+        start: 'Switch on',
+        takes: '10 seconds',
+        picture: 'The console’s own SEGA screen, if it has one',
+        check: 'Two rows of colours, and a yellow ball half behind a white block',
         results: [],
       },
     ],
