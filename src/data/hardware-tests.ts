@@ -33,7 +33,7 @@ export interface Machine {
 const downloads = 'https://github.com/build198x/build198x/releases/download';
 
 /** Every test in one file. */
-export const pack = `${downloads}/build198x-v0.15.0/build198x-hardware-test-pack.zip`;
+export const pack = `${downloads}/build198x-v0.14.2/build198x-hardware-test-pack.zip`;
 
 /** Where one test is, by the Build198x version that made it. */
 export const link = (machine: Machine, file: string) =>
@@ -185,7 +185,7 @@ export const machines: Machine[] = [
   },
   {
     name: 'Atari ST',
-    madeWith: '0.15.0',
+    madeWith: '0.14.2',
     tests: [
       {
         file: 'st-360k.st',
