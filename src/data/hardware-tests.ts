@@ -33,7 +33,7 @@ export interface Machine {
 const downloads = 'https://github.com/build198x/build198x/releases/download';
 
 /** Every test in one file. */
-export const pack = `${downloads}/build198x-v0.14.1/build198x-hardware-test-pack.zip`;
+export const pack = `${downloads}/build198x-v0.15.0/build198x-hardware-test-pack.zip`;
 
 /** Where one test is, by the Build198x version that made it. */
 export const link = (machine: Machine, file: string) =>
@@ -179,6 +179,30 @@ export const machines: Machine[] = [
         takes: '10 seconds',
         picture: 'The console’s own SEGA screen, if it has one',
         check: 'Two rows of colours, and a yellow ball half behind a white block',
+        results: [],
+      },
+    ],
+  },
+  {
+    name: 'Atari ST',
+    madeWith: '0.15.0',
+    tests: [
+      {
+        file: 'st-360k.st',
+        name: 'One-sided disk',
+        needs: 'Any ST drive',
+        start: 'Put the disk in and switch on',
+        takes: '30 seconds',
+        picture: '16 colour bars. A monochrome monitor stays blank until the result',
+        results: [],
+      },
+      {
+        file: 'st-720k.st',
+        name: 'Two-sided disk',
+        needs: 'A double-sided drive',
+        start: 'Put the disk in and switch on',
+        takes: '30 seconds',
+        picture: '16 colour bars. A monochrome monitor stays blank until the result',
         results: [],
       },
     ],
