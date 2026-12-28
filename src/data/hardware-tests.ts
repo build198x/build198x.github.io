@@ -184,6 +184,22 @@ export const machines: Machine[] = [
     ],
   },
   {
+    name: 'NES',
+    madeWith: '0.14.2',
+    tests: [
+      {
+        file: 'nes.nes',
+        name: '32K cartridge',
+        needs: 'A cartridge that takes .nes files',
+        start: 'Switch on',
+        takes: '5 seconds',
+        picture: 'Nothing',
+        check: 'Twelve colour bars, and a yellow ball half behind a white block',
+        results: [],
+      },
+    ],
+  },
+  {
     name: 'Atari ST',
     madeWith: '0.14.2',
     tests: [
@@ -203,6 +219,30 @@ export const machines: Machine[] = [
         start: 'Put the disk in and switch on',
         takes: '30 seconds',
         picture: '16 colour bars. A monochrome monitor stays blank until the result',
+        results: [],
+      },
+    ],
+  },
+  {
+    name: 'Amiga',
+    madeWith: '0.14.2',
+    tests: [
+      {
+        file: 'amiga.adf',
+        name: 'Disk',
+        needs: 'Any Amiga with 512K or more',
+        start: 'Put the disk in and switch on',
+        takes: '40 seconds',
+        picture: 'The usual start-up window',
+        results: [],
+      },
+      {
+        file: 'amiga-ffs.adf',
+        name: 'Fast File System disk',
+        needs: 'An Amiga with Kickstart 2.0 or later',
+        start: 'Put the disk in and switch on',
+        takes: '30 seconds',
+        picture: 'The usual start-up window',
         results: [],
       },
     ],
