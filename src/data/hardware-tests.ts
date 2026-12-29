@@ -33,7 +33,7 @@ export interface Machine {
 const downloads = 'https://github.com/build198x/build198x/releases/download';
 
 /** Every test in one file. */
-export const pack = `${downloads}/build198x-v0.15.0/build198x-hardware-test-pack.zip`;
+export const pack = `${downloads}/build198x-v0.15.1/build198x-hardware-test-pack.zip`;
 
 /** Where one test is, by the Build198x version that made it. */
 export const link = (machine: Machine, file: string) =>
@@ -179,6 +179,22 @@ export const machines: Machine[] = [
         takes: '10 seconds',
         picture: 'The console’s own SEGA screen, if it has one',
         check: 'Two rows of colours, and a yellow ball half behind a white block',
+        results: [],
+      },
+    ],
+  },
+  {
+    name: 'Mega Drive',
+    madeWith: '0.15.1',
+    tests: [
+      {
+        file: 'mega-drive.bin',
+        name: '512K cartridge',
+        needs: 'A Mega Drive or Genesis, and a cartridge that takes .bin files',
+        start: 'Switch on',
+        takes: '15 seconds',
+        picture: 'The console’s own licence message, if it has one',
+        check: 'A two-second beep near the end, as Z80 OK appears',
         results: [],
       },
     ],
