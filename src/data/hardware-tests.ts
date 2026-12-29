@@ -33,7 +33,7 @@ export interface Machine {
 const downloads = 'https://github.com/build198x/build198x/releases/download';
 
 /** Every test in one file. */
-export const pack = `${downloads}/build198x-v0.14.2/build198x-hardware-test-pack.zip`;
+export const pack = `${downloads}/build198x-v0.15.0/build198x-hardware-test-pack.zip`;
 
 /** Where one test is, by the Build198x version that made it. */
 export const link = (machine: Machine, file: string) =>
@@ -225,7 +225,7 @@ export const machines: Machine[] = [
   },
   {
     name: 'Amiga',
-    madeWith: '0.14.2',
+    madeWith: '0.15.0',
     tests: [
       {
         file: 'amiga.adf',
@@ -233,7 +233,7 @@ export const machines: Machine[] = [
         needs: 'Any Amiga with 512K or more',
         start: 'Put the disk in and switch on',
         takes: '40 seconds',
-        picture: 'The usual start-up window',
+        picture: '16 colour bars. The first is black',
         results: [],
       },
       {
@@ -242,7 +242,7 @@ export const machines: Machine[] = [
         needs: 'An Amiga with Kickstart 2.0 or later',
         start: 'Put the disk in and switch on',
         takes: '30 seconds',
-        picture: 'The usual start-up window',
+        picture: '16 colour bars. The first is black',
         results: [],
       },
     ],
